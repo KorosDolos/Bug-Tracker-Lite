@@ -250,3 +250,6 @@ Make sure the frontend is served correctly and the backend CORS configuration al
 ## License
 
 This project is intended for educational and demonstration purposes. Add an appropriate license before distributing it publicly.
+
+## Live Link
+https://bug-tracker-lite.onrender.com
