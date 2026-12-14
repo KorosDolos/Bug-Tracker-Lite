@@ -1,0 +1,1640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f7fc">
+<title>Bug Tracker Lite</title>
+
+<style>
+:root {
+    --bg: #f4f7fc;
+    --panel: #ffffff;
+    --ink: #172033;
+    --muted: #68758a;
+    --line: #e1e7f0;
+    --accent: #3563dc;
+    --accent-hover: #244fc2;
+    --danger: #dc3545;
+    --success: #198754;
+    --open: #3563dc;
+    --prog: #b7791f;
+    --res: #198754;
+    --reo: #dc3545;
+    --closed: #718096;
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid rgba(53, 99, 220, .25);
+    outline-offset: 2px;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: white;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -.5px;
+}
+
+.brand-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* AUTHENTICATION */
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 10% 10%, #dce8ff 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #e2eaff 0, transparent 35%),
+        var(--bg);
+}
+
+.auth-brand {
+    margin-bottom: 30px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--panel);
+    padding: 36px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(35, 55, 90, .09);
+}
+
+.auth-card h1 {
+    font-size: 25px;
+    margin: 0 0 6px;
+    letter-spacing: -.7px;
+}
+
+.auth-description {
+    margin: 0 0 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.auth-field {
+    margin-bottom: 17px;
+}
+
+.auth-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 7px;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--ink);
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+
+.auth-field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(53, 99, 220, .1);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: white;
+    font-weight: 650;
+    transition: background .2s;
+}
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+}
+
+.primary-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.auth-switch button {
+    background: none;
+    border: 0;
+    color: var(--accent);
+    font-weight: 700;
+    padding: 4px;
+}
+
+.auth-switch button:hover {
+    text-decoration: underline;
+}
+
+.auth-message {
+    min-height: 22px;
+    font-size: 13px;
+    margin: 12px 0 0;
+    color: var(--danger);
+}
+
+.auth-message.success {
+    color: var(--success);
+}
+
+.auth-footer {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* DASHBOARD */
+
+header {
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.header-right {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8efff;
+    color: var(--accent);
+    font-weight: 750;
+}
+
+.logout-btn {
+    padding: 8px 13px;
+    background: white;
+    color: var(--danger);
+    border: 1px solid #f0cbd0;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: #fff3f4;
+}
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 24px 24px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+@media(max-width: 860px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+}
+
+section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+h2 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+input, select, textarea {
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 9px 10px;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(53, 99, 220, .2);
+    border-color: var(--accent);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.dashboard-btn {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 14px;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.dashboard-btn:hover {
+    background: var(--accent-hover);
+}
+
+button.ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    padding: 7px 12px;
+}
+
+.row {
+    display: flex;
+    gap: 9px;
+    align-items: flex-end;
+}
+
+.row > * {
+    flex: 1;
+    min-width: 0;
+}
+
+.pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+}
+
+.OPEN { background: var(--open); }
+.IN_PROGRESS { background: var(--prog); }
+.RESOLVED { background: var(--res); }
+.REOPENED { background: var(--reo); }
+.CLOSED { background: var(--closed); }
+
+.bug {
+    padding: 13px 2px;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.bug:hover h3 {
+    color: var(--accent);
+}
+
+.bug h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.meta {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.stats {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+#msg {
+    color: var(--danger);
+    min-height: 1.5em;
+    padding: 0 24px;
+}
+
+ul {
+    padding-left: 20px;
+    margin: 7px 0;
+}
+
+#detail {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.detail-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media(max-width: 550px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    header {
+        padding: 14px;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .row {
+        flex-wrap: wrap;
+    }
+
+    .row > * {
+        flex: 1 1 100%;
+    }
+
+    #msg {
+        padding: 0 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+
+<div id="login-screen" class="auth-screen">
+
+    <div class="brand auth-brand">
+        <div class="brand-icon">B</div>
+        <div>
+            <div class="brand-name">Bug Tracker Lite</div>
+            <div class="brand-subtitle">Simple. Organized. Reliable.</div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+
+        <h1>Welcome back</h1>
+        <p class="auth-description">
+            Sign in to continue managing your projects and bugs.
+        </p>
+
+        <form id="login-form">
+
+            <div class="auth-field">
+                <label for="login-email">Email address</label>
+                <input
+                    id="login-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="auth-field">
+                <label for="login-password">Password</label>
+                <input
+                    id="login-password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button id="login-submit" class="primary-btn" type="submit">
+                Sign In
+            </button>
+
+        </form>
+
+        <p id="login-message" class="auth-message" role="status"></p>
+
+        <div class="auth-switch">
+            Don't have an account?
+            <button type="button" onclick="showRegister()">
+                Create Account
+            </button>
+        </div>
+
+    </div>
+
+    <div class="auth-footer">
+        Bug Tracker Lite &copy; 2026
+    </div>
+
+</div>
+
+<!-- REGISTRATION SCREEN -->
+
+<div id="register-screen" class="auth-screen" hidden>
+
+    <div class="brand auth-brand">
+        <div class="brand-icon">B</div>
+        <div>
+            <div class="brand-name">Bug Tracker Lite</div>
+            <div class="brand-subtitle">Simple. Organized. Reliable.</div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+
+        <h1>Create your account</h1>
+        <p class="auth-description">
+            Get started with your personal bug tracking workspace.
+        </p>
+
+        <form id="register-form">
+
+            <div class="auth-field">
+                <label for="register-name">Full name</label>
+                <input
+                    id="register-name"
+                    type="text"
+                    placeholder="Your full name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="auth-field">
+                <label for="register-email">Email address</label>
+                <input
+                    id="register-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="auth-field">
+                <label for="register-password">Password</label>
+                <input
+                    id="register-password"
+                    type="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                >
+            </div>
+
+            <button id="register-submit" class="primary-btn" type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p id="register-message" class="auth-message" role="status"></p>
+
+        <div class="auth-switch">
+            Already have an account?
+            <button type="button" onclick="showLogin()">
+                Back to Login
+            </button>
+        </div>
+
+    </div>
+
+    <div class="auth-footer">
+        Bug Tracker Lite &copy; 2026
+    </div>
+
+</div>
+
+<!-- AUTHENTICATED DASHBOARD -->
+
+<div id="app-screen" hidden>
+
+<header>
+
+    <div class="brand">
+        <div class="brand-icon">B</div>
+        <div>
+            <div class="brand-name">Bug Tracker Lite</div>
+            <div class="brand-subtitle">Issue management dashboard</div>
+        </div>
+    </div>
+
+    <div class="header-right">
+
+        <div class="user-info">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <div>
+                <div id="user-name" style="font-weight:650;color:var(--ink)">
+                    User
+                </div>
+                <div id="user-email"></div>
+            </div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+<div>
+
+    <section>
+
+        <h2>Report a bug</h2>
+
+        <label>
+            Title
+            <input id="b-title" placeholder="Enter bug title">
+        </label>
+
+        <label>
+            Description
+            <textarea id="b-desc" rows="2"
+                placeholder="Describe the issue"></textarea>
+        </label>
+
+        <label>
+            Steps to reproduce
+            <textarea id="b-steps" rows="2"
+                placeholder="Steps to reproduce the issue"></textarea>
+        </label>
+
+        <div class="row">
+
+            <label>
+                Severity
+                <select id="b-sev"></select>
+            </label>
+
+            <label>
+                Priority
+                <select id="b-pri"></select>
+            </label>
+
+            <label>
+                Assign to
+                <select id="b-asg"></select>
+            </label>
+
+        </div>
+
+        <button class="dashboard-btn" onclick="createBug()">
+            Report bug
+        </button>
+
+    </section>
+
+    <section style="margin-top:16px">
+
+        <h2>Bugs</h2>
+
+        <div class="row">
+
+            <input
+                id="f-q"
+                placeholder="Search title or description"
+                oninput="loadBugs()"
+            >
+
+            <select id="f-status" onchange="loadBugs()"></select>
+
+            <select id="f-pri" onchange="loadBugs()"></select>
+
+        </div>
+
+        <div id="list" style="margin-top:12px"></div>
+
+    </section>
+
+</div>
+
+<section id="detail">
+
+    <h2>Bug details</h2>
+
+    <p class="meta">
+        Select a bug from the list to see its details.
+    </p>
+
+</section>
+
+</main>
+
+<p id="msg" role="status"></p>
+
+</div>
+
+<script>
+
+/* ==========================================
+   CONFIGURATION AND STATE
+========================================== */
+
+const LEVELS = ["LOW", "MEDIUM", "HIGH", "CRITICAL"];
+
+const STATUSES = [
+    "OPEN",
+    "IN_PROGRESS",
+    "RESOLVED",
+    "REOPENED",
+    "CLOSED"
+];
+
+const ACCESS_KEY = "bugtracker_access_token";
+const REFRESH_KEY = "bugtracker_refresh_token";
+
+let users = [];
+let current = null;
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+
+const getAccessToken = () => localStorage.getItem(ACCESS_KEY);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+}[c]));
+
+const opts = (arr, first) =>
+    (first ? `<option value="">${first}</option>` : "") +
+    arr.map(v =>
+        `<option value="${v}">${v.replace("_", " ")}</option>`
+    ).join("");
+
+function decodeToken(token) {
+
+    try {
+
+        const payload = token.split(".")[1];
+
+        if (!payload) return {};
+
+        const base64 = payload
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        return JSON.parse(
+            decodeURIComponent(
+                Array.from(atob(base64), c =>
+                    "%" + c.charCodeAt(0).toString(16).padStart(2, "0")
+                ).join("")
+            )
+        );
+
+    } catch {
+        return {};
+    }
+
+}
+
+/* ==========================================
+   AUTHENTICATION SCREEN MANAGEMENT
+========================================== */
+
+function showLogin(message = "", success = false) {
+
+    $("login-screen").hidden = false;
+    $("register-screen").hidden = true;
+    $("app-screen").hidden = true;
+
+    $("login-message").textContent = message;
+    $("login-message").className =
+        "auth-message" + (success ? " success" : "");
+
+    $("register-message").textContent = "";
+
+}
+
+function showRegister() {
+
+    $("login-screen").hidden = true;
+    $("register-screen").hidden = false;
+    $("app-screen").hidden = true;
+
+    $("register-message").textContent = "";
+
+    $("register-form").reset();
+
+}
+
+function showDashboard() {
+
+    $("login-screen").hidden = true;
+    $("register-screen").hidden = true;
+    $("app-screen").hidden = false;
+
+}
+
+/* ==========================================
+   CENTRALIZED API HELPER
+
+   All protected API requests automatically
+   receive Authorization: Bearer TOKEN.
+========================================== */
+
+async function api(path, opt = {}, isPublic = false) {
+
+    const token = getAccessToken();
+
+    const headers = {
+        "Accept": "application/json",
+        ...(opt.headers || {})
+    };
+
+    if (opt.body !== undefined && !headers["Content-Type"]) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    if (!isPublic && token) {
+        headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    let response;
+
+    try {
+
+        response = await fetch(path, {
+            ...opt,
+            headers
+        });
+
+    } catch (error) {
+
+        const message = "Unable to connect to the server. Check your connection.";
+
+        const target = isPublic
+            ? ($("register-screen").hidden ? "login-message" : "register-message")
+            : "msg";
+
+        $(target).textContent = message;
+
+        throw error;
+
+    }
+
+    if (response.status === 401 && !isPublic && token) {
+
+        logout("Your session has expired. Please sign in again.");
+
+        throw new Error("Session expired");
+
+    }
+
+    let data = null;
+
+    if (response.status !== 204) {
+
+        const contentType = response.headers.get("content-type") || "";
+
+        if (contentType.includes("application/json")) {
+            data = await response.json().catch(() => null);
+        } else {
+            data = await response.text().catch(() => "");
+        }
+
+    }
+
+    if (!response.ok) {
+
+        let message = "Request failed. Please try again.";
+
+        if (data && typeof data === "object") {
+
+            const detail = data.detail || data.message;
+
+            if (typeof detail === "string") {
+                message = detail;
+            } else if (Array.isArray(detail)) {
+                message = detail.map(e => e.msg || String(e)).join(", ");
+            } else if (detail && typeof detail === "object") {
+                message = JSON.stringify(detail);
+            }
+
+        } else if (typeof data === "string" && data) {
+
+            message = data;
+
+        }
+
+        const target = isPublic
+            ? ($("register-screen").hidden ? "login-message" : "register-message")
+            : "msg";
+
+        $(target).textContent = message;
+
+        throw new Error(message);
+
+    }
+
+    if (!isPublic && $("msg")) {
+        $("msg").textContent = "";
+    }
+
+    return data;
+
+}
+
+/* ==========================================
+   LOGIN
+========================================== */
+
+$("login-form").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = $("login-submit");
+
+    const email = $("login-email").value.trim();
+    const password = $("login-password").value;
+
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    $("login-message").textContent = "";
+
+    try {
+
+        const data = await api("/auth/login", {
+            method: "POST",
+            body: JSON.stringify({
+                email,
+                password
+            })
+        }, true);
+
+        if (!data || !data.access_token || !data.refresh_token) {
+            throw new Error("The server returned an invalid authentication response.");
+        }
+
+        localStorage.setItem(ACCESS_KEY, data.access_token);
+        localStorage.setItem(REFRESH_KEY, data.refresh_token);
+
+        await initializeDashboard();
+
+    } catch (error) {
+
+        if (getAccessToken()) {
+            localStorage.removeItem(ACCESS_KEY);
+            localStorage.removeItem(REFRESH_KEY);
+            showLogin(error.message);
+        } else {
+            $("login-message").textContent = error.message;
+        }
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Sign In";
+
+    }
+
+});
+
+/* ==========================================
+   REGISTRATION
+========================================== */
+
+$("register-form").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = $("register-submit");
+
+    const name = $("register-name").value.trim();
+    const email = $("register-email").value.trim();
+    const password = $("register-password").value;
+
+    button.disabled = true;
+    button.textContent = "Creating account...";
+
+    $("register-message").textContent = "";
+
+    try {
+
+        await api("/auth/register", {
+            method: "POST",
+            body: JSON.stringify({
+                name,
+                email,
+                password
+            })
+        }, true);
+
+        $("login-email").value = email;
+        $("login-password").value = "";
+
+        showLogin(
+            "Account created successfully. If email verification is enabled, verify your email before signing in.",
+            true
+        );
+
+    } catch (error) {
+
+        $("register-message").textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Create Account";
+
+    }
+
+});
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+function logout(message = "") {
+
+    localStorage.removeItem(ACCESS_KEY);
+    localStorage.removeItem(REFRESH_KEY);
+
+    users = [];
+    current = null;
+    currentUser = null;
+
+    $("list").innerHTML = "";
+
+    $("detail").innerHTML = `
+        <h2>Bug details</h2>
+        <p class="meta">Select a bug from the list to see its details.</p>
+    `;
+
+    showLogin(message);
+
+}
+
+/* ==========================================
+   USER IDENTITY
+
+   Identity comes from the authenticated JWT.
+   There is no user impersonation or selector.
+========================================== */
+
+function updateUserIdentity() {
+
+    const token = getAccessToken();
+
+    const claims = decodeToken(token || "");
+
+    const email = claims.email || "Authenticated user";
+
+    const metadata = claims.user_metadata || {};
+
+    const userId = claims.sub;
+
+    const matchingUser = users.find(
+        u => String(u.user_id) === String(userId)
+    );
+
+    const name =
+        metadata.full_name ||
+        metadata.name ||
+        (matchingUser && matchingUser.name) ||
+        email.split("@")[0];
+
+    currentUser = {
+        id: userId,
+        email,
+        name
+    };
+
+    $("user-name").textContent = name;
+    $("user-email").textContent = email;
+    $("user-avatar").textContent =
+        (name.charAt(0) || "U").toUpperCase();
+
+}
+
+/* ==========================================
+   USER AND ASSIGNMENT DATA
+
+   The user listing remains for bug assignment
+   and displaying reporter/assignee information.
+========================================== */
+
+const uname = id => {
+
+    const user = users.find(
+        u => String(u.user_id) === String(id)
+    );
+
+    return user?.name || "Unknown user";
+
+};
+
+async function loadUsers() {
+
+    users = await api("/users");
+
+    const devs = users.filter(
+        u => u.role !== "REPORTER"
+    );
+
+    $("b-asg").innerHTML =
+        `<option value="">Unassigned</option>` +
+        devs.map(u =>
+            `<option value="${esc(u.user_id)}">${esc(u.name)}</option>`
+        ).join("");
+
+    updateUserIdentity();
+
+}
+
+/* ==========================================
+   DASHBOARD STATISTICS
+========================================== */
+
+async function loadStats() {
+
+    const s = await api("/stats");
+
+    $("stats").innerHTML =
+        `<span class="meta">${s.total} total</span>` +
+        STATUSES.filter(k => s.by_status[k]).map(k =>
+            `<span class="pill ${k}">
+                ${k.replace("_", " ")} ${s.by_status[k]}
+            </span>`
+        ).join("");
+
+}
+
+/* ==========================================
+   BUG LIST AND FILTERING
+========================================== */
+
+async function loadBugs() {
+
+    const p = new URLSearchParams();
+
+    if ($("f-q").value) {
+        p.set("q", $("f-q").value);
+    }
+
+    if ($("f-status").value) {
+        p.set("status", $("f-status").value);
+    }
+
+    if ($("f-pri").value) {
+        p.set("priority", $("f-pri").value);
+    }
+
+    try {
+
+        const bugs = await api("/bugs?" + p.toString());
+
+        $("list").innerHTML = bugs.length
+            ? bugs.map(b => `
+                <div
+                    class="bug"
+                    tabindex="0"
+                    onclick="openBug(${Number(b.bug_id)})"
+                    onkeydown="if(event.key==='Enter')openBug(${Number(b.bug_id)})"
+                >
+                    <h3>#${Number(b.bug_id)} ${esc(b.title)}</h3>
+
+                    <span class="pill ${esc(b.status)}">
+                        ${esc(b.status.replace("_", " "))}
+                    </span>
+
+                    <span class="meta">
+                        ${esc(b.priority.toLowerCase())} priority,
+                        assigned to ${esc(uname(b.assignee_id))}
+                    </span>
+                </div>
+            `).join("")
+            : `<p class="meta">No bugs match. Report one above.</p>`;
+
+        await loadStats();
+
+    } catch (error) {
+
+        if (error.message !== "Session expired") {
+            console.error("Unable to load bugs:", error);
+        }
+
+    }
+
+}
+
+/* ==========================================
+   CREATE BUG
+
+   reporter_id is intentionally omitted.
+========================================== */
+
+async function createBug() {
+
+    const title = $("b-title").value.trim();
+
+    if (!title) {
+        $("msg").textContent = "Please enter a bug title.";
+        return;
+    }
+
+    try {
+
+        const b = await api("/bugs", {
+            method: "POST",
+            body: JSON.stringify({
+                title,
+                description: $("b-desc").value,
+                steps: $("b-steps").value,
+                severity: $("b-sev").value,
+                priority: $("b-pri").value,
+                assignee_id: Number($("b-asg").value) || null
+            })
+        });
+
+        ["b-title", "b-desc", "b-steps"].forEach(id => {
+            $(id).value = "";
+        });
+
+        $("b-sev").value = "MEDIUM";
+        $("b-pri").value = "MEDIUM";
+        $("b-asg").value = "";
+
+        await loadBugs();
+
+        if (b?.bug_id) {
+            await openBug(b.bug_id);
+        }
+
+    } catch (error) {
+
+        console.error("Bug creation failed:", error);
+
+    }
+
+}
+
+/* ==========================================
+   UPDATE BUG
+
+   actor_id is intentionally omitted.
+========================================== */
+
+async function patch(body) {
+
+    if (!current) return;
+
+    const id = current;
+
+    try {
+
+        await api(`/bugs/${id}`, {
+            method: "PATCH",
+            body: JSON.stringify(body)
+        });
+
+        await loadBugs();
+
+        if (current === id) {
+            await openBug(id);
+        }
+
+    } catch (error) {
+
+        console.error("Bug update failed:", error);
+
+    }
+
+}
+
+/* ==========================================
+   BUG DETAILS
+========================================== */
+
+async function openBug(id) {
+
+    current = id;
+
+    try {
+
+        const b = await api(`/bugs/${id}`);
+
+        if (current !== id) return;
+
+        const isAdmin = (
+            users.find(u =>
+                String(u.email).toLowerCase() ===
+                String(currentUser?.email).toLowerCase()
+            ) || {}
+        ).role === "ADMIN";
+
+        $("detail").innerHTML = `
+
+            <h2>#${Number(b.bug_id)} ${esc(b.title)}</h2>
+
+            <span class="pill ${esc(b.status)}">
+                ${esc(b.status.replace("_", " "))}
+            </span>
+
+            <p class="meta">
+                Reported by ${esc(uname(b.reporter_id))}.
+                Severity ${esc(b.severity.toLowerCase())},
+                priority ${esc(b.priority.toLowerCase())}.
+            </p>
+
+            <p class="detail-description">
+                ${esc(b.description) ||
+                "<span class='meta'>No description.</span>"}
+            </p>
+
+            ${b.steps ? `
+                <label>Steps to reproduce</label>
+                <p class="detail-description">${esc(b.steps)}</p>
+            ` : ""}
+
+            <div class="detail-actions">
+
+                ${b.allowed_next.map(s => `
+                    <button
+                        class="ghost"
+                        onclick='patch({status:${JSON.stringify(s)}})'
+                    >
+                        Move to ${esc(s.replace("_", " ").toLowerCase())}
+                    </button>
+                `).join("") || `
+                    <span class="meta">This bug is closed.</span>
+                `}
+
+            </div>
+
+            <div class="row">
+
+                <label>
+                    Assigned to
+
+                    <select id="detail-assignee"
+                        onchange="patch({assignee_id:Number(this.value)||null})">
+
+                        ${$("b-asg").innerHTML}
+
+                    </select>
+
+                </label>
+
+                <label>
+                    Priority
+
+                    <select id="detail-priority"
+                        onchange="patch({priority:this.value})">
+
+                        ${opts(LEVELS)}
+
+                    </select>
+
+                </label>
+
+            </div>
+
+            <h2 style="margin-top:20px">Comments</h2>
+
+            <ul>
+
+                ${b.comments.map(c => `
+                    <li>
+                        <b>${esc(c.author)}</b>:
+                        ${esc(c.text)}
+                    </li>
+                `).join("") || `
+                    <li class="meta">No comments yet.</li>
+                `}
+
+            </ul>
+
+            <textarea
+                id="c-text"
+                rows="2"
+                placeholder="Write a comment"
+            ></textarea>
+
+            <button class="dashboard-btn" onclick="comment()">
+                Post comment
+            </button>
+
+            <h2 style="margin-top:20px">History</h2>
+
+            <ul class="meta">
+
+                ${b.history.map(h => `
+
+                    <li>
+                        ${esc(h.actor)}
+                        changed ${esc(h.field.replace("_id", ""))}
+                        from
+                        ${esc(
+                            h.field === "assignee_id"
+                                ? uname(Number(h.old_value))
+                                : h.old_value
+                        )}
+                        to
+                        ${esc(
+                            h.field === "assignee_id"
+                                ? uname(Number(h.new_value))
+                                : h.new_value
+                        )}
+                    </li>
+
+                `).join("") || `
+                    <li>No changes yet.</li>
+                `}
+
+            </ul>
+
+            ${isAdmin ? `
+                <button class="ghost"
+                    style="color:var(--danger);border-color:var(--danger)"
+                    onclick="del()">
+                    Delete Bug
+                </button>
+            ` : ""}
+
+        `;
+
+        $("detail-assignee").value = b.assignee_id ?? "";
+        $("detail-priority").value = b.priority;
+
+    } catch (error) {
+
+        if (error.message !== "Session expired") {
+            console.error("Unable to load bug details:", error);
+        }
+
+    }
+
+}
+
+/* ==========================================
+   ADD COMMENT
+
+   user_id is intentionally omitted.
+========================================== */
+
+async function comment() {
+
+    const text = $("c-text").value.trim();
+
+    if (!text) {
+        $("msg").textContent = "Please enter a comment.";
+        return;
+    }
+
+    const id = current;
+
+    try {
+
+        await api(`/bugs/${id}/comments`, {
+            method: "POST",
+            body: JSON.stringify({
+                text
+            })
+        });
+
+        await openBug(id);
+
+    } catch (error) {
+
+        console.error("Comment failed:", error);
+
+    }
+
+}
+
+/* ==========================================
+   DELETE BUG
+
+   No actor_id query parameter or body.
+========================================== */
+
+
+async function del() {
+
+    if (!current) return;
+
+    if (!confirm("Are you sure you want to permanently delete this bug?")) {
+        return;
+    }
+
+    const id = current;
+
+    try {
+
+        await api(`/bugs/${id}`, {
+            method: "DELETE"
+        });
+
+        current = null;
+
+        $("detail").innerHTML = `
+            <h2>Bug details</h2>
+            <p class="meta">
+                Bug deleted successfully. Select another bug from the list.
+            </p>
+        `;
+
+        await loadBugs();
+
+    } catch (error) {
+
+        if (error.message !== "Session expired") {
+            $("msg").textContent =
+                error.message || "Failed to delete bug. Please try again.";
+        }
+
+    }
+}
+
+
+/* ==========================================
+   INITIALIZE AUTHENTICATED DASHBOARD
+
+   Verify the saved token using protected
+   endpoints before displaying the dashboard.
+========================================== */
+
+async function initializeDashboard() {
+
+    if (!getAccessToken()) {
+        showLogin();
+        return;
+    }
+
+    try {
+
+        $("msg").textContent = "Loading your dashboard...";
+
+        await loadUsers();
+
+        updateUserIdentity();
+
+        $("b-sev").innerHTML = opts(LEVELS);
+        $("b-pri").innerHTML = opts(LEVELS);
+
+        $("b-sev").value = "MEDIUM";
+        $("b-pri").value = "MEDIUM";
+
+        $("f-status").innerHTML = opts(STATUSES, "All statuses");
+        $("f-pri").innerHTML = opts(LEVELS, "All priorities");
+
+        await loadBugs();
+
+        if (!getAccessToken()) return;
+
+        $("msg").textContent = "";
+
+        showDashboard();
+
+    } catch (error) {
+
+        if (error.message !== "Session expired") {
+
+            console.error("Dashboard initialization failed:", error);
+
+            logout(
+                "Unable to load your dashboard. Please sign in again."
+            );
+
+        }
+
+    }
+
+}
+
+/* ==========================================
+   APPLICATION STARTUP
+========================================== */
+
+async function startApplication() {
+
+    $("b-sev").innerHTML = opts(LEVELS);
+    $("b-pri").innerHTML = opts(LEVELS);
+
+    $("b-sev").value = "MEDIUM";
+    $("b-pri").value = "MEDIUM";
+
+    $("f-status").innerHTML = opts(STATUSES, "All statuses");
+    $("f-pri").innerHTML = opts(LEVELS, "All priorities");
+
+    if (getAccessToken()) {
+
+        await initializeDashboard();
+
+    } else {
+
+        showLogin();
+
+    }
+
+}
+
+startApplication();
+
+</script>
+
+</body>
+</html>
